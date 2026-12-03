@@ -10,33 +10,115 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ApplicationTrackerRouteImport } from './routes/application-tracker'
+import { Route as CareerRoadmapRouteImport } from './routes/career-roadmap'
+import { Route as InterviewPreparationRouteImport } from './routes/interview-preparation'
+import { Route as JobMatcherRouteImport } from './routes/job-matcher'
+import { Route as ResumeAnalyzerRouteImport } from './routes/resume-analyzer'
+import { Route as SkillGapAnalysisRouteImport } from './routes/skill-gap-analysis'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApplicationTrackerRoute = ApplicationTrackerRouteImport.update({
+  id: '/application-tracker',
+  path: '/application-tracker',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CareerRoadmapRoute = CareerRoadmapRouteImport.update({
+  id: '/career-roadmap',
+  path: '/career-roadmap',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InterviewPreparationRoute = InterviewPreparationRouteImport.update({
+  id: '/interview-preparation',
+  path: '/interview-preparation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JobMatcherRoute = JobMatcherRouteImport.update({
+  id: '/job-matcher',
+  path: '/job-matcher',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResumeAnalyzerRoute = ResumeAnalyzerRouteImport.update({
+  id: '/resume-analyzer',
+  path: '/resume-analyzer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SkillGapAnalysisRoute = SkillGapAnalysisRouteImport.update({
+  id: '/skill-gap-analysis',
+  path: '/skill-gap-analysis',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/application-tracker': typeof ApplicationTrackerRoute
+  '/career-roadmap': typeof CareerRoadmapRoute
+  '/interview-preparation': typeof InterviewPreparationRoute
+  '/job-matcher': typeof JobMatcherRoute
+  '/resume-analyzer': typeof ResumeAnalyzerRoute
+  '/skill-gap-analysis': typeof SkillGapAnalysisRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/application-tracker': typeof ApplicationTrackerRoute
+  '/career-roadmap': typeof CareerRoadmapRoute
+  '/interview-preparation': typeof InterviewPreparationRoute
+  '/job-matcher': typeof JobMatcherRoute
+  '/resume-analyzer': typeof ResumeAnalyzerRoute
+  '/skill-gap-analysis': typeof SkillGapAnalysisRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/application-tracker': typeof ApplicationTrackerRoute
+  '/career-roadmap': typeof CareerRoadmapRoute
+  '/interview-preparation': typeof InterviewPreparationRoute
+  '/job-matcher': typeof JobMatcherRoute
+  '/resume-analyzer': typeof ResumeAnalyzerRoute
+  '/skill-gap-analysis': typeof SkillGapAnalysisRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/application-tracker'
+    | '/career-roadmap'
+    | '/interview-preparation'
+    | '/job-matcher'
+    | '/resume-analyzer'
+    | '/skill-gap-analysis'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/application-tracker'
+    | '/career-roadmap'
+    | '/interview-preparation'
+    | '/job-matcher'
+    | '/resume-analyzer'
+    | '/skill-gap-analysis'
+  id:
+    | '__root__'
+    | '/'
+    | '/application-tracker'
+    | '/career-roadmap'
+    | '/interview-preparation'
+    | '/job-matcher'
+    | '/resume-analyzer'
+    | '/skill-gap-analysis'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ApplicationTrackerRoute: typeof ApplicationTrackerRoute
+  CareerRoadmapRoute: typeof CareerRoadmapRoute
+  InterviewPreparationRoute: typeof InterviewPreparationRoute
+  JobMatcherRoute: typeof JobMatcherRoute
+  ResumeAnalyzerRoute: typeof ResumeAnalyzerRoute
+  SkillGapAnalysisRoute: typeof SkillGapAnalysisRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +130,59 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/application-tracker': {
+      id: '/application-tracker'
+      path: '/application-tracker'
+      fullPath: '/application-tracker'
+      preLoaderRoute: typeof ApplicationTrackerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/career-roadmap': {
+      id: '/career-roadmap'
+      path: '/career-roadmap'
+      fullPath: '/career-roadmap'
+      preLoaderRoute: typeof CareerRoadmapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/interview-preparation': {
+      id: '/interview-preparation'
+      path: '/interview-preparation'
+      fullPath: '/interview-preparation'
+      preLoaderRoute: typeof InterviewPreparationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/job-matcher': {
+      id: '/job-matcher'
+      path: '/job-matcher'
+      fullPath: '/job-matcher'
+      preLoaderRoute: typeof JobMatcherRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resume-analyzer': {
+      id: '/resume-analyzer'
+      path: '/resume-analyzer'
+      fullPath: '/resume-analyzer'
+      preLoaderRoute: typeof ResumeAnalyzerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/skill-gap-analysis': {
+      id: '/skill-gap-analysis'
+      path: '/skill-gap-analysis'
+      fullPath: '/skill-gap-analysis'
+      preLoaderRoute: typeof SkillGapAnalysisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ApplicationTrackerRoute: ApplicationTrackerRoute,
+  CareerRoadmapRoute: CareerRoadmapRoute,
+  InterviewPreparationRoute: InterviewPreparationRoute,
+  JobMatcherRoute: JobMatcherRoute,
+  ResumeAnalyzerRoute: ResumeAnalyzerRoute,
+  SkillGapAnalysisRoute: SkillGapAnalysisRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

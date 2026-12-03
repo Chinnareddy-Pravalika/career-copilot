@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Keep the career workspace as separate TanStack page routes inside a shared frontend shell; sample-only flows stay client-side until real AI or storage is requested.
